@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <span>StudyAI</span>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+                <a href="#planner" class="nav-link">▦ Study Planner</a>
+                <a href="#calendar" class="nav-link">▣ Calendar</a>
+                <a href="#progress" class="nav-link">◷ Progress</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="upgrade-card">
+                    <span>✦ AI POWERED</span>
+                    <h3>Study smarter, not harder.</h3>
+                    <p>Your personal AI study companion.</p>
+                </div>
+                <p class="copyright">© 2026 StudyAI</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h2>Student Dashboard</h2>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <strong>Student</strong>
+                        <small>Premium Learner</small>
+                    </div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag">✦ YOUR AI STUDY ASSISTANT</span>
+                    <h1>Achieve your goals<br>with <span>smart learning.</span></h1>
+                    <p>Organize your subjects, generate personalized study plans and track your academic progress.</p>
+                    <a href="#planner" class="primary-btn">Create Study Plan →</a>
+                </div>
+
+                <div class="hero-art">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="book">📚</div>
+                    <div class="floating-icon icon-one">✦</div>
+                    <div class="floating-icon icon-two">✓</div>
+                    <div class="floating-icon icon-three">⌘</div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <p>Total Sessions</p>
+                    <h2 id="totalSessions">0</h2>
+                    <small>Planned study sessions</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Completed</p>
+                    <h2 id="completedSessions">0</h2>
+                    <small>Sessions completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Study Hours</p>
+                    <h2 id="studyHours">0h</h2>
+                    <small>Planned learning time</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">↗</div>
+                    <p>Progress</p>
+                    <h2 id="progressPercent">0%</h2>
+                    <small>Overall completion</small>
+                </div>
+            </section>
+
+            <section id="planner" class="section-card">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PERSONALIZED LEARNING</span>
+                        <h2>Create your study plan</h2>
+                        <p>Tell AI about your learning goals.</p>
+                    </div>
+                    <div class="ai-label">✦ Powered by Groq AI</div>
+                </div>
+
+                <form id="plannerForm">
+
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label for="subjects">Your Subjects</label>
+                            <input id="subjects" type="text" placeholder="Java, Python, DSA, Mathematics" required>
+                            <small>Separate subjects using commas.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hours">Daily Study Hours</label>
+                            <select id="hours">
+                            <option value="2">2 Hours</option>
+                            <option value="3">3 Hours</option>
+                            <option value="4" selected>4 Hours</option>
+                            <option value="5">5 Hours</option>
+                            <option value="6">6 Hours</option>
+                            <option value="8">8 Hours</option>
+                            <option value="10">10 Hours</option>
+                            <option value="12">12 Hours</option>
+                        </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examDate">Exam Date</label>
+                            <input id="examDate" type="date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preference">Study Preference</label>
+                            <select id="preference">
+                            <option>Balanced</option>
+                            <option>Intensive</option>
+                            <option>Revision Focus</option>
+                            <option>Practice Focus</option>
+                        </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startDate">Plan Starting Date</label>
+                            <input id="startDate" type="date" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="weakTopics">Weak Topics</label>
+                            <textarea id="weakTopics" rows="3" placeholder="Tell AI which topics you find difficult..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="generateBtn" class="primary-btn">
+                            ✦ Generate AI Study Plan
+                        </button>
+                        <button type="button" id="resetBtn" class="secondary-btn">
+                            Reset
+                        </button>
+                    </div>
+
+                    <p id="statusMessage" class="status-message"></p>
+                </form>
+            </section>
+
+            <section class="content-grid">
+
+                <div id="calendar" class="section-card">
+                    <div class="calendar-heading">
+                        <div>
+                            <span class="eyebrow">SCHEDULE</span>
+                            <h2>Study Calendar</h2>
+                        </div>
+
+                        <div class="calendar-controls">
+                            <button id="prevMonth" aria-label="Previous month">‹</button>
+                            <strong id="monthLabel"></strong>
+                            <button id="nextMonth" aria-label="Next month">›</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                    <div class="legend">
+                        <span><i class="dot purple-dot"></i> Study session</span>
+                        <span><i class="dot green-dot"></i> Completed</span>
+                    </div>
+                </div>
+
+                <div class="section-card daily-card">
+                    <span class="eyebrow">YOUR SCHEDULE</span>
+                    <h2 id="selectedDateLabel">Today's Sessions</h2>
+                    <div id="sessionList" class="session-list">
+                        <p class="empty-state">Generate a study plan to see your sessions.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="progress" class="section-card progress-card">
+                <div>
+                    <span class="eyebrow">YOUR PERFORMANCE</span>
+                    <h2>Learning Progress</h2>
+                    <p>Track your study completion.</p>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+
+                <div class="progress-info">
+                    <span id="progressText">0% completed</span>
+                    <span id="progressCount">0 / 0 sessions</span>
+                </div>
+            </section>
+
+            <footer>
+                Made with <span>♥</span> using AI · StudyAI 2026
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
